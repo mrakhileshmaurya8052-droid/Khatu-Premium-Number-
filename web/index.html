@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khatu Premium Number — Virtual Numbers for WhatsApp & Telegram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090F;
+      --surface: #0D121E;
+      --card: #12192A;
+      --card-elev: #182238;
+      --field: #0F1523;
+      --border: #202E4A;
+      --border-hi: #31466E;
+      --text: #F5F8FF;
+      --text-2: #A3B3CE;
+      --muted: #6B7C99;
+      --wa: #00E676;
+      --wa-bg: #082D1E;
+      --tg: #00B8FF;
+      --tg-bg: #082438;
+      --gold: #F5B942;
+      --gold-lt: #FFDE82;
+      --gold-bg: #2B200B;
+      --rose: #FF5A79;
+      --rose-bg: #33101B;
+      --amber: #FFB020;
+      --amber-bg: #2D2108;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 85% 6%, rgba(0,230,118,0.14), transparent 42%),
+        radial-gradient(circle at 12% 16%, rgba(245,185,66,0.10), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(0,184,255,0.08), transparent 45%);
+    }
+    body.tg-mode {
+      background-image:
+        radial-gradient(circle at 85% 6%, rgba(0,184,255,0.18), transparent 42%),
+        radial-gradient(circle at 12% 16%, rgba(245,185,66,0.10), transparent 38%);
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(18px);
+      background: rgba(7,9,15,0.88);
+      border-bottom: 1px solid rgba(245,185,66,0.28);
+    }
+    .topbar-inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-bg), var(--wa-bg));
+      border: 1px solid rgba(245,185,66,0.65);
+      display: grid; place-items: center; font-size: 20px;
+      box-shadow: 0 0 18px rgba(245,185,66,0.25);
+    }
+    .brand h1 { font-family: 'Outfit', sans-serif; font-size: 20px; letter-spacing: -0.3px; }
+    .brand small { display: block; color: var(--gold-lt); font-size: 10px; font-weight: 700; letter-spacing: 0.9px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 0; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 13px;
+      border-radius: 12px; padding: 10px 16px; display: inline-flex; align-items: center; gap: 7px;
+      transition: transform .12s ease, box-shadow .2s ease, opacity .2s ease;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-lt), var(--gold)); color: #07090F; box-shadow: 0 0 20px rgba(245,185,66,0.28); }
+    .btn-wa { background: var(--wa); color: #07090F; box-shadow: 0 0 18px rgba(0,230,118,0.25); }
+    .btn-tg { background: var(--tg); color: #07090F; box-shadow: 0 0 18px rgba(0,184,255,0.25); }
+    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border-hi); }
+    .btn-danger { background: var(--rose-bg); color: var(--rose); border: 1px solid rgba(255,90,121,0.55); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 18px; }
+    .download-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: linear-gradient(90deg, rgba(43,32,11,0.9), rgba(24,34,56,0.95));
+      border: 1px solid rgba(245,185,66,0.55); border-radius: 18px; padding: 14px 18px; margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .nav-tabs {
+      display: flex; gap: 8px; margin-bottom: 16px; background: var(--surface);
+      padding: 5px; border-radius: 16px; border: 1px solid var(--border);
+    }
+    .nav-tab {
+      flex: 1; padding: 11px 14px; border-radius: 12px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-family: inherit; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .nav-tab.active { background: var(--card-elev); color: var(--text); border-color: rgba(245,185,66,0.5); }
+    .country-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;
+    }
+    @media (max-width: 680px) { .country-bar { grid-template-columns: 1fr; } }
+    .input, select, textarea {
+      width: 100%; background: var(--field); color: var(--text);
+      border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px;
+      font-family: inherit; font-size: 14px; outline: none;
+    }
+    .input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
+    .chip {
+      white-space: nowrap; cursor: pointer; background: var(--card); color: var(--text-2);
+      border: 1px solid var(--border); border-radius: 11px; padding: 8px 13px; font-size: 13px; font-weight: 600;
+    }
+    .chip.active { border-color: var(--wa); color: var(--text); background: var(--wa-bg); }
+    body.tg-mode .chip.active { border-color: var(--tg); background: var(--tg-bg); }
+    .switcher {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--surface); padding: 6px; border-radius: 18px; border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .switch-btn {
+      border: 1px solid transparent; border-radius: 13px; padding: 14px; cursor: pointer;
+      background: transparent; color: var(--text-2); font-family: 'Outfit', sans-serif;
+      font-size: 16px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .switch-btn small { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; color: var(--muted); }
+    .switch-btn.active-wa { background: var(--wa-bg); border-color: rgba(0,230,118,0.75); color: var(--text); box-shadow: 0 0 24px rgba(0,230,118,0.16); }
+    .switch-btn.active-wa small { color: var(--wa); }
+    .switch-btn.active-tg { background: var(--tg-bg); border-color: rgba(0,184,255,0.75); color: var(--text); box-shadow: 0 0 24px rgba(0,184,255,0.16); }
+    .switch-btn.active-tg small { color: var(--tg); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .card {
+      background: linear-gradient(180deg, var(--card), var(--surface));
+      border: 1px solid var(--border); border-radius: 20px; padding: 16px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+      transition: transform .15s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(0,230,118,0.55); }
+    body.tg-mode .card:hover { border-color: rgba(0,184,255,0.55); }
+    .num { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; margin: 10px 0; letter-spacing: 0.4px; }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 7px; font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+      background: var(--gold-bg); color: var(--gold-lt); border: 1px solid rgba(245,185,66,0.45);
+    }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .muted { color: var(--text-2); font-size: 12px; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(4,6,12,0.82); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 90;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 460px; max-height: 92vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid rgba(245,185,66,0.55); border-radius: 24px; padding: 20px;
+    }
+    .qr-box {
+      background: #fff; border-radius: 18px; padding: 12px; width: 210px; height: 210px;
+      margin: 12px auto; border: 2px solid var(--gold); display: grid; place-items: center;
+    }
+    .qr-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .field-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .field-group label { font-size: 12px; color: var(--text-2); font-weight: 600; }
+    .status-PENDING { background: var(--amber-bg); color: var(--amber); border-color: var(--amber); }
+    .status-APPROVED { background: var(--wa-bg); color: var(--wa); border-color: var(--wa); }
+    .status-REJECTED { background: var(--rose-bg); color: var(--rose); border-color: var(--rose); }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      background: var(--card-elev); color: var(--text); border: 1px solid var(--gold);
+      padding: 11px 18px; border-radius: 12px; font-weight: 600; font-size: 13px;
+      z-index: 120; display: none; box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div>
+          <h1>Khatu Premium Number</h1>
+          <small>ULTRA HD • WHATSAPP &amp; TELEGRAM VIRTUAL NUMBERS</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a id="topDownloadBtn" href="#download" class="btn btn-gold">⬇ Download Android App</a>
+        <button id="shareBtn" class="btn btn-ghost">Share</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="download-strip" id="download">
+      <div>
+        <div style="font-family:Outfit,sans-serif;font-weight:700;font-size:17px;color:#FFDE82">Web Portal + Official Android APK</div>
+        <div class="muted">Select any country code below, buy via QR payment, submit Telegram ID &amp; number, or install the Android App.</div>
+      </div>
+      <a id="stripDownloadBtn" href="#download" class="btn btn-gold">⬇ Download APK Now</a>
+    </section>
+
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="store">📱 Numbers</button>
+      <button class="nav-tab" data-tab="orders">🧾 Orders (<span id="orderCount">0</span>)</button>
+      <button class="nav-tab" data-tab="admin">🔐 Admin (<span id="pendingCount">0</span>)</button>
+    </div>
+
+    <section id="tab-store">
+      <div class="country-bar">
+        <select id="countrySelect" aria-label="Select Country"></select>
+        <input id="searchInput" class="input" placeholder="Search number digits, country or tier..." />
+      </div>
+      <div class="chips" id="popularChips"></div>
+      <div class="switcher">
+        <button class="switch-btn active-wa" id="btnWa" type="button">
+          <span>💬 WhatsApp Virtual</span>
+          <small id="waCount">0 ready</small>
+        </button>
+        <button class="switch-btn" id="btnTg" type="button">
+          <span>✈️ Telegram Virtual</span>
+          <small id="tgCount">0 ready</small>
+        </button>
+      </div>
+      <div class="grid" id="numbersGrid"></div>
+    </section>
+
+    <section id="tab-orders" class="hidden">
+      <div class="grid" id="ordersGrid"></div>
+    </section>
+
+    <section id="tab-admin" class="hidden">
+      <div id="adminLockCard" class="card" style="max-width:420px;margin:20px auto;text-align:center;">
+        <h2 style="font-family:Outfit,sans-serif;margin-bottom:8px;">Admin Panel Unlock</h2>
+        <p class="muted" style="margin-bottom:14px;">Enter PIN (default: <b>1234</b>) to approve orders, upload QR &amp; set APK download link.</p>
+        <input id="adminPinInput" type="password" class="input" placeholder="Enter Admin PIN" style="margin-bottom:12px;" />
+        <button id="unlockAdminBtn" class="btn btn-gold" style="width:100%;justify-content:center;">Unlock Admin</button>
+      </div>
+      <div id="adminPanelContent" class="hidden">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="row-between" style="margin-bottom:12px;">
+            <h2 style="font-family:Outfit,sans-serif;">Payment QR &amp; App Download Settings</h2>
+            <button id="lockAdminBtn" class="btn btn-ghost">Lock</button>
+          </div>
+          <div class="country-bar">
+            <div class="field-group"><label>UPI ID</label><input id="setUpi" class="input" /></div>
+            <div class="field-group"><label>Merchant Name</label><input id="setMerchant" class="input" /></div>
+            <div class="field-group"><label>Android APK Download URL</label><input id="setApkUrl" class="input" placeholder="https://.../khatu-premium.apk" /></div>
+            <div class="field-group"><label>Upload Custom QR Image</label><input id="setQrFile" type="file" accept="image/*" class="input" /></div>
+          </div>
+          <button id="saveSettingsBtn" class="btn btn-gold">Save Settings</button>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <h3 style="font-family:Outfit,sans-serif;margin-bottom:12px;">Add New Virtual Number</h3>
+          <div class="country-bar">
+            <select id="addCountry"></select>
+            <select id="addPlatform"><option value="WHATSAPP">WhatsApp</option><option value="TELEGRAM">Telegram</option></select>
+            <input id="addPhone" class="input" placeholder="Phone digits e.g. 98765 43210" />
+            <input id="addPrice" type="number" class="input" placeholder="Price in INR" value="249" />
+          </div>
+          <button id="addNumBtn" class="btn btn-wa">+ Add Number</button>
+        </div>
+
+        <h3 style="font-family:Outfit,sans-serif;margin-bottom:10px;">Pending &amp; Submitted Orders</h3>
+        <div class="grid" id="adminOrdersGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal">
+      <div class="row-between" style="margin-bottom:10px;">
+        <h2 style="font-family:Outfit,sans-serif;font-size:20px;">Scan QR &amp; Submit Order</h2>
+        <button class="btn btn-ghost" id="closeModalBtn">✕</button>
+      </div>
+      <div id="checkoutSummary" class="card" style="margin-bottom:10px;"></div>
+      <div class="qr-box"><img id="checkoutQrImg" alt="Payment QR" /></div>
+      <div style="text-align:center;margin-bottom:12px;">
+        <span class="muted">UPI ID: <b id="checkoutUpiText" style="font-family:'JetBrains Mono',monospace;color:#fff;"></b></span>
+        <button id="copyUpiBtn" class="btn btn-ghost" style="padding:4px 10px;margin-left:6px;">Copy</button>
+      </div>
+      <div class="field-group"><label>Your Telegram ID / @username *</label><input id="buyTg" class="input" placeholder="@your_username" /></div>
+      <div class="field-group"><label>Your Contact Phone Number *</label><input id="buyPhone" class="input" placeholder="+91 98765 43210" /></div>
+      <div class="field-group"><label>UTR / Transaction ID (Optional)</label><input id="buyUtr" class="input" placeholder="12-digit UPI ref" /></div>
+      <button id="submitOrderBtn" class="btn btn-wa" style="width:100%;justify-content:center;padding:13px;">Submit Payment &amp; Order</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const COUNTRIES = [
+      { iso: "IN", name: "India", code: "+91", flag: "🇮🇳" },
+      { iso: "US", name: "United States", code: "+1", flag: "🇺🇸" },
+      { iso: "GB", name: "United Kingdom", code: "+44", flag: "🇬🇧" },
+      { iso: "AE", name: "United Arab Emirates", code: "+971", flag: "🇦🇪" },
+      { iso: "CA", name: "Canada", code: "+1", flag: "🇨🇦" },
+      { iso: "DE", name: "Germany", code: "+49", flag: "🇩🇪" },
+      { iso: "RU", name: "Russia", code: "+7", flag: "🇷🇺" },
+      { iso: "ID", name: "Indonesia", code: "+62", flag: "🇮🇩" },
+      { iso: "SG", name: "Singapore", code: "+65", flag: "🇸🇬" },
+      { iso: "AU", name: "Australia", code: "+61", flag: "🇦🇺" },
+      { iso: "FR", name: "France", code: "+33", flag: "🇫🇷" },
+      { iso: "BR", name: "Brazil", code: "+55", flag: "🇧🇷" },
+      { iso: "PK", name: "Pakistan", code: "+92", flag: "🇵🇰" },
+      { iso: "BD", name: "Bangladesh", code: "+880", flag: "🇧🇩" },
+      { iso: "NP", name: "Nepal", code: "+977", flag: "🇳🇵" },
+      { iso: "SA", name: "Saudi Arabia", code: "+966", flag: "🇸🇦" },
+      { iso: "JP", name: "Japan", code: "+81", flag: "🇯🇵" },
+      { iso: "KR", name: "South Korea", code: "+82", flag: "🇰🇷" },
+      { iso: "MY", name: "Malaysia", code: "+60", flag: "🇲🇾" },
+      { iso: "PH", name: "Philippines", code: "+63", flag: "🇵🇭" },
+      { iso: "TH", name: "Thailand", code: "+66", flag: "🇹🇭" },
+      { iso: "VN", name: "Vietnam", code: "+84", flag: "🇻🇳" },
+      { iso: "TR", name: "Turkey", code: "+90", flag: "🇹🇷" },
+      { iso: "ZA", name: "South Africa", code: "+27", flag: "🇿🇦" },
+      { iso: "NG", name: "Nigeria", code: "+234", flag: "🇳🇬" }
+    ];
+
+    const STORE_KEY = "khatu_premium_portal_v1";
+    const defaultState = {
+      settings: { upiId: "khatupremium@upi", merchant: "Khatu Premium Number", apkUrl: "", qrDataUrl: "", pin: "1234" },
+      numbers: [
+        { id: 1, iso: "IN", phone: "+91 98290 77880", platform: "WHATSAPP", price: 299, tier: "DIAMOND", available: true },
+        { id: 2, iso: "IN", phone: "+91 99100 44009", platform: "TELEGRAM", price: 249, tier: "VIP", available: true },
+        { id: 3, iso: "US", phone: "+1 (415) 790-8800", platform: "WHATSAPP", price: 349, tier: "DIAMOND", available: true },
+        { id: 4, iso: "US", phone: "+1 (646) 901-7707", platform: "TELEGRAM", price: 279, tier: "VIP", available: true },
+        { id: 5, iso: "GB", phone: "+44 7458 190 442", platform: "WHATSAPP", price: 329, tier: "VIP", available: true },
+        { id: 6, iso: "AE", phone: "+971 50 881 4402", platform: "WHATSAPP", price: 499, tier: "DIAMOND", available: true },
+        { id: 7, iso: "AE", phone: "+971 56 302 9187", platform: "TELEGRAM", price: 399, tier: "VIP", available: true },
+        { id: 8, iso: "DE", phone: "+49 176 4401 7788", platform: "TELEGRAM", price: 219, tier: "STANDARD", available: true }
+      ],
+      orders: []
+    };
+
+    const state = JSON.parse(localStorage.getItem(STORE_KEY) || "null") || defaultState;
+    let selectedIso = "ALL";
+    let platform = "WHATSAPP";
+    let activeOrderItem = null;
+    let adminUnlocked = false;
+
+    const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    const countryOf = iso => COUNTRIES.find(c => c.iso === iso) || COUNTRIES[0];
+    const toast = msg => {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.style.display = "block";
+      clearTimeout(window.__t); window.__t = setTimeout(() => el.style.display = "none", 2600);
+    };
+
+    function syncDownloadLinks() {
+      const url = state.settings.apkUrl.trim();
+      ["topDownloadBtn", "stripDownloadBtn"].forEach(id => {
+        const a = document.getElementById(id);
+        a.href = url || "#download";
+        if (url) a.setAttribute("target", "_blank");
+        else a.removeAttribute("target");
+        a.onclick = url ? null : (e) => { e.preventDefault(); toast("Set your APK download URL in Admin Panel!"); };
+      });
+    }
+
+    function populateCountries() {
+      const sel = document.getElementById("countrySelect");
+      const addSel = document.getElementById("addCountry");
+      sel.replaceChildren(); addSel.replaceChildren();
+      const allOpt = new Option("🌐 All Countries (Worldwide)", "ALL");
+      sel.add(allOpt);
+      COUNTRIES.forEach(c => {
+        sel.add(new Option(`${c.flag} ${c.name} (${c.code})`, c.iso));
+        addSel.add(new Option(`${c.flag} ${c.name} (${c.code})`, c.iso));
+      });
+      const chips = document.getElementById("popularChips");
+      chips.replaceChildren();
+      const mkChip = (iso, label) => {
+        const b = document.createElement("button");
+        b.className = "chip" + (selectedIso === iso ? " active" : "");
+        b.textContent = label;
+        b.onclick = () => { selectedIso = iso; sel.value = iso; populateCountries(); renderNumbers(); };
+        return b;
+      };
+      chips.appendChild(mkChip("ALL", "🌐 All"));
+      COUNTRIES.slice(0, 10).forEach(c => chips.appendChild(mkChip(c.iso, `${c.flag} ${c.iso} ${c.code}`)));
+    }
+
+    function renderNumbers() {
+      document.body.classList.toggle("tg-mode", platform === "TELEGRAM");
+      document.getElementById("btnWa").className = "switch-btn" + (platform === "WHATSAPP" ? " active-wa" : "");
+      document.getElementById("btnTg").className = "switch-btn" + (platform === "TELEGRAM" ? " active-tg" : "");
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filter = p => state.numbers.filter(n =>
+        n.available && n.platform === p &&
+        (selectedIso === "ALL" || n.iso === selectedIso) &&
+        (!q || n.phone.toLowerCase().includes(q) || countryOf(n.iso).name.toLowerCase().includes(q) || n.tier.toLowerCase().includes(q))
+      );
+      const waList = filter("WHATSAPP"), tgList = filter("TELEGRAM");
+      document.getElementById("waCount").textContent = `${waList.length} ready`;
+      document.getElementById("tgCount").textContent = `${tgList.length} ready`;
+      const list = platform === "WHATSAPP" ? waList : tgList;
+      const grid = document.getElementById("numbersGrid");
+      grid.replaceChildren();
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.className = "card";
+        empty.textContent = "No numbers available for this filter. Try All Countries or add stock in Admin.";
+        grid.appendChild(empty);
+        return;
+      }
+      list.forEach(item => {
+        const c = countryOf(item.iso);
+        const card = document.createElement("div"); card.className = "card";
+        const top = document.createElement("div"); top.className = "row-between";
+        const left = document.createElement("span"); left.className = "muted"; left.textContent = `${c.flag} ${c.name} (${c.code})`;
+        const tier = document.createElement("span"); tier.className = "badge"; tier.textContent = item.tier;
+        top.append(left, tier);
+        const num = document.createElement("div"); num.className = "num"; num.textContent = item.phone;
+        const bot = document.createElement("div"); bot.className = "row-between";
+        const tag = document.createElement("span"); tag.className = "muted"; tag.textContent = `${item.platform} • Instant OTP`;
+        const buy = document.createElement("button");
+        buy.className = "btn " + (item.platform === "WHATSAPP" ? "btn-wa" : "btn-tg");
+        buy.textContent = `Buy ₹${item.price}`;
+        buy.onclick = () => openCheckout(item);
+        bot.append(tag, buy);
+        card.append(top, num, bot);
+        grid.appendChild(card);
+      });
+    }
+
+    function openCheckout(item) {
+      activeOrderItem = item;
+      const c = countryOf(item.iso);
+      const sum = document.getElementById("checkoutSummary");
+      sum.replaceChildren();
+      const title = document.createElement("div"); title.style.fontWeight = "700"; title.textContent = `${c.flag} ${item.phone}`;
+      const sub = document.createElement("div"); sub.className = "muted"; sub.textContent = `${item.platform} • ${c.name} • ₹${item.price}`;
+      sum.append(title, sub);
+      document.getElementById("checkoutUpiText").textContent = state.settings.upiId;
+      const qrImg = document.getElementById("checkoutQrImg");
+      if (state.settings.qrDataUrl) {
+        qrImg.src = state.settings.qrDataUrl;
+      } else {
+        const upi = `upi://pay?pa=${encodeURIComponent(state.settings.upiId)}&pn=${encodeURIComponent(state.settings.merchant)}&am=${item.price}&cu=INR`;
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upi)}`;
+      }
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function renderOrders() {
+      const pending = state.orders.filter(o => o.status === "PENDING").length;
+      document.getElementById("orderCount").textContent = state.orders.length;
+      document.getElementById("pendingCount").textContent = pending;
+
+      const fillGrid = (gridId, isAdmin) => {
+        const grid = document.getElementById(gridId);
+        grid.replaceChildren();
+        if (!state.orders.length) {
+          const empty = document.createElement("div"); empty.className = "card";
+          empty.textContent = "No orders submitted yet."; grid.appendChild(empty); return;
+        }
+        state.orders.forEach(o => {
+          const card = document.createElement("div"); card.className = "card";
+          const top = document.createElement("div"); top.className = "row-between";
+          const code = document.createElement("b"); code.style.fontFamily = "JetBrains Mono, monospace"; code.style.color = "#FFDE82"; code.textContent = o.code;
+          const st = document.createElement("span"); st.className = `badge status-${o.status}`; st.textContent = o.status;
+          top.append(code, st);
+          const num = document.createElement("div"); num.className = "num"; num.textContent = o.phone;
+          const meta = document.createElement("div"); meta.className = "muted"; meta.textContent = `${o.platform} • ₹${o.price} • TG: ${o.telegram} • Phone: ${o.contact}${o.utr ? " • UTR: " + o.utr : ""}`;
+          card.append(top, num, meta);
+          if (isAdmin && o.status === "PENDING") {
+            const act = document.createElement("div"); act.style.marginTop = "12px"; act.style.display = "flex"; act.style.gap = "8px";
+            const ok = document.createElement("button"); ok.className = "btn btn-wa"; ok.textContent = "Approve";
+            ok.onclick = () => {
+              o.status = "APPROVED";
+              const target = state.numbers.find(n => n.id === o.numberId);
+              if (target) target.available = false;
+              save(); renderOrders(); renderNumbers(); toast(`Approved ${o.code}`);
+            };
+            const no = document.createElement("button"); no.className = "btn btn-danger"; no.textContent = "Reject";
+            no.onclick = () => { o.status = "REJECTED"; save(); renderOrders(); toast(`Rejected ${o.code}`); };
+            act.append(ok, no); card.appendChild(act);
+          }
+          grid.appendChild(card);
+        });
+      };
+      fillGrid("ordersGrid", false);
+      fillGrid("adminOrdersGrid", true);
+    }
+
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        ["store", "orders", "admin"].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== btn.dataset.tab);
+        });
+      };
+    });
+    document.getElementById("countrySelect").onchange = e => { selectedIso = e.target.value; populateCountries(); renderNumbers(); };
+    document.getElementById("searchInput").oninput = renderNumbers;
+    document.getElementById("btnWa").onclick = () => { platform = "WHATSAPP"; renderNumbers(); };
+    document.getElementById("btnTg").onclick = () => { platform = "TELEGRAM"; renderNumbers(); };
+    document.getElementById("closeModalBtn").onclick = () => document.getElementById("checkoutModal").classList.remove("open");
+    document.getElementById("copyUpiBtn").onclick = () => { navigator.clipboard?.writeText(state.settings.upiId); toast("UPI ID copied!"); };
+    document.getElementById("shareBtn").onclick = () => {
+      const link = state.settings.apkUrl || location.href;
+      navigator.clipboard?.writeText(link);
+      toast("Link copied to share!");
+    };
+    document.getElementById("submitOrderBtn").onclick = () => {
+      const tg = document.getElementById("buyTg").value.trim();
+      const ph = document.getElementById("buyPhone").value.trim();
+      const utr = document.getElementById("buyUtr").value.trim();
+      if (tg.length < 3 || ph.length < 7) return toast("Enter valid Telegram ID and phone number!");
+      state.orders.unshift({
+        code: "KPN-" + Math.floor(100000 + Math.random() * 900000),
+        numberId: activeOrderItem.id, phone: activeOrderItem.phone,
+        platform: activeOrderItem.platform, price: activeOrderItem.price,
+        telegram: tg.startsWith("@") ? tg : "@" + tg, contact: ph, utr, status: "PENDING"
+      });
+      save(); renderOrders();
+      document.getElementById("checkoutModal").classList.remove("open");
+      document.getElementById("buyTg").value = ""; document.getElementById("buyPhone").value = ""; document.getElementById("buyUtr").value = "";
+      toast("Order submitted for Admin approval!");
+    };
+    document.getElementById("unlockAdminBtn").onclick = () => {
+      if (document.getElementById("adminPinInput").value.trim() === state.settings.pin) {
+        adminUnlocked = true;
+        document.getElementById("adminLockCard").classList.add("hidden");
+        document.getElementById("adminPanelContent").classList.remove("hidden");
+        document.getElementById("setUpi").value = state.settings.upiId;
+        document.getElementById("setMerchant").value = state.settings.merchant;
+        document.getElementById("setApkUrl").value = state.settings.apkUrl;
+        renderOrders();
+      } else toast("Wrong PIN! Default is 1234");
+    };
+    document.getElementById("lockAdminBtn").onclick = () => {
+      adminUnlocked = false;
+      document.getElementById("adminLockCard").classList.remove("hidden");
+      document.getElementById("adminPanelContent").classList.add("hidden");
+    };
+    document.getElementById("setQrFile").onchange = e => {
+      const file = e.target.files?.[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => { state.settings.qrDataUrl = r.result; save(); toast("Custom QR uploaded!"); };
+      r.readAsDataURL(file);
+    };
+    document.getElementById("saveSettingsBtn").onclick = () => {
+      state.settings.upiId = document.getElementById("setUpi").value.trim() || state.settings.upiId;
+      state.settings.merchant = document.getElementById("setMerchant").value.trim() || "Khatu Premium Number";
+      state.settings.apkUrl = document.getElementById("setApkUrl").value.trim();
+      save(); syncDownloadLinks(); toast("Settings saved!");
+    };
+    document.getElementById("addNumBtn").onclick = () => {
+      const iso = document.getElementById("addCountry").value;
+      const c = countryOf(iso);
+      const digits = document.getElementById("addPhone").value.trim();
+      const price = parseInt(document.getElementById("addPrice").value, 10) || 199;
+      if (digits.length < 6) return toast("Enter valid phone number!");
+      state.numbers.unshift({
+        id: Date.now(), iso, phone: digits.startsWith("+") ? digits : `${c.code} ${digits}`,
+        platform: document.getElementById("addPlatform").value, price, tier: "VIP", available: true
+      });
+      document.getElementById("addPhone").value = "";
+      save(); renderNumbers(); toast("Number added!");
+    };
+
+    populateCountries();
+    syncDownloadLinks();
+    renderNumbers();
+    renderOrders();
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Khatu Premium Number</string>
+    <string name="brand_title">Khatu Premium</string>
+    <string name="brand_subtitle">Global Virtual Numbers</string>
+    <string name="tab_store">Numbers</string>
+    <string name="tab_orders">Orders</string>
+    <string name="tab_admin">Admin</string>
+    <string name="platform_whatsapp">WhatsApp</string>
+    <string name="platform_telegram">Telegram</string>
+    <string name="select_country">Select Country</string>
+    <string name="all_countries">All Countries</string>
+    <string name="buy_now">Buy Now</string>
+    <string name="submit_order">Submit Payment &amp; Order</string>
+    <string name="admin_panel_title">Admin Control</string>
+</resources>

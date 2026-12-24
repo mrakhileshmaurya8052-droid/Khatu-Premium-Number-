@@ -1,0 +1,6 @@
+{
+  "name": "Khatu Premium Number",
+  "description": "Browse country-wise virtual numbers for WhatsApp and Telegram, pay via QR code, submit orders, and manage approvals in the admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
